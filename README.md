@@ -28,11 +28,11 @@ The production output is `preview/dist`. The last command serves that output loc
 
 ## Deployment
 
-Push an approved change to `main` in `MohsinMMK/al-arif-hospital`. The `Deploy to Hostinger` GitHub Actions workflow (`.github/workflows/deploy-hostinger.yml`) installs from the lockfile, runs tests and lint, builds, and uploads `preview/dist` to `public_html` on Hostinger over FTPS. It needs the `FTP_SERVER`, `FTP_USERNAME` and `FTP_PASSWORD` repository secrets. Failed checks upload nothing, leaving the live site unchanged.
+Push an approved change to `main` in `MohsinMMK/al-arif-hospital`. The `Deploy to Cloudflare Workers` GitHub Actions workflow (`.github/workflows/deploy.yml`) installs from the lockfile, runs tests and lint, builds, and runs `wrangler deploy` from `preview/` to publish `preview/dist` through the Worker in `preview/cloudflare/worker.ts` (config in `preview/wrangler.jsonc`). It needs the `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` repository secrets. Failed checks deploy nothing, leaving the live site unchanged.
 
-Only `preview/dist` is published. SPA rewrites in `preview/public/.htaccess` support direct visits and refreshes on all page routes. Source workbooks, research, planning documents and local test artifacts are excluded from the public build.
+Only `preview/dist` is published. The Worker routes every page, so direct visits and refreshes work on all page routes; `preview/public/.htaccess` is a leftover from the old Apache host and is not published. Source workbooks, research, planning documents and local test artifacts are excluded from the public build.
 
-Hashed files under `/assets/` use a one-year immutable browser cache. HTML is served with `no-cache` so later deployments can reference fresh asset hashes. Keep unhashed public files outside `/assets/`.
+Hashed files under `/assets/` use a one-year immutable browser cache. HTML is served with `no-cache` (headers come from `preview/public/_headers` and the Worker) so later deployments can reference fresh asset hashes. Keep unhashed public files outside `/assets/`.
 
 ## Structure
 
