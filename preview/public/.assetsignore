@@ -1,0 +1,3 @@
+# Files that must not be published by Cloudflare Workers
+.htaccess
+.ftp-deploy-sync-state.json

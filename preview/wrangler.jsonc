@@ -1,0 +1,20 @@
+// Cloudflare Workers deploy for alarifgeneralhospital.com: `npm run build`, then `npx wrangler deploy`
+// with CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID set (CI does this). The apex and www custom
+// domains are attached to this Worker in Cloudflare, not here, so the deploy token needs only
+// Workers Scripts Edit.
+{
+  "name": "alarif-site",
+  "main": "cloudflare/worker.ts",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "html_handling": "none",
+    "not_found_handling": "none",
+    // Hashed build assets are served straight from the asset store; everything else is routed.
+    "run_worker_first": ["/*", "!/assets/*"]
+  },
+  "observability": { "enabled": true }
+}

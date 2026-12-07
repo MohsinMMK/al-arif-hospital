@@ -1,0 +1,4 @@
+# Cloudflare static-asset headers. The Worker (cloudflare/worker.ts) sets headers on everything else.
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+  Content-Security-Policy: upgrade-insecure-requests

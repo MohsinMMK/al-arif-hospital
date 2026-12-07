@@ -13,3 +13,6 @@ output/
 coverage/
 *.tsbuildinfo
 
+
+# Cloudflare Wrangler local state
+.wrangler/
